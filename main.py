@@ -142,8 +142,15 @@ def handle_list_members(library: Library) -> None:
               f"borrowed={len(member.borrowed_books)}/{member.BORROW_LIMIT}")
 
 
+
 def main():
-    library = Library("City Central Library", "12 Library Road, Lahore")
+
+    try:
+        library = Library("City Central Library", "12 Library Road, Lahore")
+    except LibraryError as e:
+        print(f"Error: {e}")
+        return
+
     print(f"Loaded {len(library.books)} book(s) and {len(library.members)} member(s) "
           f"from {library.data_file}")
 

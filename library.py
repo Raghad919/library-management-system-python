@@ -4,7 +4,7 @@ from datetime import date
 
 from book import Book
 from member import Member, PremiumMember
-from transaction import Transaction
+from transaction import Transaction, CURRENCY
 from exceptions import (
     LibraryError,
     BookNotFoundError,
@@ -224,7 +224,7 @@ class Library:
                 projected_fine = t.calculate_fine()
                 lines.append(
                     f"  Txn {t.transaction_id} | Member {t.member_id} | "
-                    f"ISBN {t.isbn} | Due {t.due_date} | Fine so far: Rs. {projected_fine:.2f}"
+f"ISBN {t.isbn} | Due {t.due_date} | Fine so far: {CURRENCY} {projected_fine:.2f}"
                 )
         lines.append("=" * 50)
 

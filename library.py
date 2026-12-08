@@ -41,7 +41,7 @@ class Library:
             with open(self.data_file, "r", encoding="utf-8") as f:
                 raw = json.load(f)
         except (json.JSONDecodeError, OSError) as e:
-    raise LibraryError(
+            raise LibraryError(
         f"Cannot read data file '{self.data_file}'. "
         "Fix or restore it before running the system."
     ) from e

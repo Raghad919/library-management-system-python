@@ -1,4 +1,5 @@
 from library import Library
+from transaction import CURRENCY
 from book import Book
 from member import Member, PremiumMember
 from exceptions import LibraryError
@@ -105,7 +106,7 @@ def handle_return_book(library: Library) -> None:
         isbn = input("Book ISBN: ").strip()
         fine = library.return_book(member_id, isbn)
         if fine > 0:
-            print(f"Returned. Overdue fine: Rs. {fine:.2f}")
+            print(f"Returned. Overdue fine: {CURRENCY} {fine:.2f}")
         else:
             print("Returned on time. No fine.")
     except LibraryError as e:
@@ -121,7 +122,7 @@ def handle_overdue_books(library: Library) -> None:
     for t in overdue:
         fine = t.calculate_fine()
         print(f"  Txn {t.transaction_id} | Member {t.member_id} | ISBN {t.isbn} | "
-              f"Due {t.due_date} | Fine so far: Rs. {fine:.2f}")
+              f"Due {t.due_date} | Fine so far: {CURRENCY} {fine:.2f}")
 
 
 def handle_list_books(library: Library) -> None:

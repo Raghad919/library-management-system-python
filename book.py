@@ -25,14 +25,16 @@ class Book:
     def is_available(self) -> bool:
         return self.copies_available > 0
 
-    def matches(self, query: str) -> bool:
-        
-        query_lower = query.lower().strip()
-        return (
-            query_lower in self.title.lower()
-            or query_lower in self.author.lower()
-            or query_lower in self.genre.lower()
-        )
+   
+def matches(self, query: str) -> bool:
+    query_lower = query.lower().strip()
+    return (
+        query_lower in self.title.lower()
+        or query_lower in self.author.lower()
+        or query_lower in self.genre.lower()
+        or query_lower in self.isbn.lower()
+    )
+
 
     def to_dict(self) -> dict:
         

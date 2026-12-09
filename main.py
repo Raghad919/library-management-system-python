@@ -10,7 +10,7 @@ MENU_TEXT = """
 ========================================
 1. Add a book
 2. Remove a book
-3. Search books (title/author/genre)
+3. Search books (title/author/genre/ISBN)
 4. Register a member
 5. Borrow a book
 6. Return a book
@@ -56,7 +56,9 @@ def handle_remove_book(library: Library) -> None:
 
 
 def handle_search_books(library: Library) -> None:
-    query = input("Search query: ").strip()
+   query = input(
+    "Search by title, author, genre, or ISBN: "
+).strip()
     results = library.search_books(query)
     if not results:
         print("No matching books found.")

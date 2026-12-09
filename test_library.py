@@ -72,6 +72,16 @@ class TestLibraryManagementSystem(unittest.TestCase):
         no_match = self.library.search_books("nonexistent")
         self.assertEqual(no_match, [])
 
+            # Test search by complete ISBN
+        by_isbn = self.library.search_books("222")
+        self.assertEqual(len(by_isbn), 1)
+        self.assertEqual(by_isbn[0].title, "1984")
+
+        # Test search by partial ISBN
+        by_partial_isbn = self.library.search_books("11")
+        self.assertEqual(len(by_partial_isbn), 1)
+        self.assertEqual(by_partial_isbn[0].title, "Dune")
+        
     def test_04_borrow_book_success(self):
         transaction = self.library.borrow_book("M1", "111")
 

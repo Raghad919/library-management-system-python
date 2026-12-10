@@ -1,8 +1,9 @@
+
 class Book:
 
     def __init__(self, title: str, author: str, isbn: str, genre: str,
                  copies_total: int, copies_available: int, published_year: int):
-        
+
         if not title or not str(title).strip():
             raise ValueError("Book title cannot be empty.")
         if not author or not str(author).strip():
@@ -25,19 +26,16 @@ class Book:
     def is_available(self) -> bool:
         return self.copies_available > 0
 
-   
-def matches(self, query: str) -> bool:
-    query_lower = query.lower().strip()
-    return (
-        query_lower in self.title.lower()
-        or query_lower in self.author.lower()
-        or query_lower in self.genre.lower()
-        or query_lower in self.isbn.lower()
-    )
-
+    def matches(self, query: str) -> bool:
+        query_lower = query.lower().strip()
+        return (
+            query_lower in self.title.lower()
+            or query_lower in self.author.lower()
+            or query_lower in self.genre.lower()
+            or query_lower in self.isbn.lower()
+        )
 
     def to_dict(self) -> dict:
-        
         return {
             "title": self.title,
             "author": self.author,
@@ -50,7 +48,6 @@ def matches(self, query: str) -> bool:
 
     @classmethod
     def from_dict(cls, data: dict) -> "Book":
-        
         return cls(
             title=data["title"],
             author=data["author"],
@@ -62,4 +59,7 @@ def matches(self, query: str) -> bool:
         )
 
     def __repr__(self) -> str:
-        return f"Book(title={self.title!r}, isbn={self.isbn!r}, available={self.copies_available}/{self.copies_total})"
+        return (
+            f"Book(title={self.title!r}, isbn={self.isbn!r}, "
+            f"available={self.copies_available}/{self.copies_total})"
+        )

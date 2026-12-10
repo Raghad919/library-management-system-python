@@ -55,18 +55,28 @@ def handle_remove_book(library: Library) -> None:
         print(f"Error: {e}")
 
 
+
 def handle_search_books(library: Library) -> None:
-   query = input(
-    "Search by title, author, genre, or ISBN: "
-).strip()
+    query = input(
+        "Search by title, author, genre, or ISBN: "
+    ).strip()
+
     results = library.search_books(query)
+
     if not results:
         print("No matching books found.")
         return
+
     print(f"Found {len(results)} book(s):")
+
     for book in results:
-        print(f"  {book.isbn:<8} {book.title:<30} by {book.author:<20} "
-              f"[{book.genre}] available={book.copies_available}/{book.copies_total}")
+        print(
+            f"  {book.isbn:<8} {book.title:<30} "
+            f"by {book.author:<20} "
+            f"[{book.genre}] "
+            f"available={book.copies_available}/{book.copies_total}"
+        )
+
 
 
 def handle_register_member(library: Library) -> None:
